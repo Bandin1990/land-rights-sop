@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>สายตรวจที่ดิน — แผนผังและคัดกรอง 10 ประเภท</title>
+  <link rel="stylesheet" href="flow.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-left"><button id="menuToggle" class="icon-button" type="button" aria-label="ซ่อนหรือแสดงเมนูประเภทที่ดิน" aria-expanded="true">☰</button><a class="brand" href="index.html"><span class="brand-icon">▣</span><span><strong>สายตรวจที่ดิน</strong><small>คู่มือโต้ตอบสำหรับงานตรวจสอบสิทธิ</small></span></a></div>
+    <div class="header-right"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="ค้นประเภทที่ดินหรือประเด็น" aria-label="ค้นประเภทที่ดินหรือประเด็น"></label><a class="sop-link" href="SOP-ตรวจสอบเรื่องร้องเรียนสิทธิในที่ดิน.md" target="_blank" rel="noopener noreferrer">SOP ฉบับเต็ม ↗</a></div>
+  </header>
+  <div class="shell" id="shell">
+    <aside class="sidebar" id="sidebar" aria-label="ประเภทที่ดิน 10 ประเภท"><div class="sidebar-head"><span>แผนผังตามกฎหมายไทย</span><strong>10 ประเภทที่ดิน</strong></div><nav id="typeNav"></nav><div class="sidebar-foot">เลือกประเภทที่ดินเพื่อดูเส้นทาง หรือใช้โหมดคัดกรองเพื่อหาประเภทที่ตรงกับเรื่อง</div></aside>
+    <div class="sidebar-scrim" id="sidebarScrim" hidden></div>
+    <main class="content">
+      <div class="mode-bar"><div class="mode-tabs" role="tablist" aria-label="รูปแบบการดู"><button id="flowTab" type="button" class="mode-tab active" role="tab" aria-selected="true">แผนผัง 10 ประเภท</button><button id="wizardTab" type="button" class="mode-tab" role="tab" aria-selected="false">คัดกรองทีละขั้น</button></div><span class="mode-hint">เลือกและคลิกดูได้ทันที · ไม่มีการบันทึกข้อมูล</span></div>
+
+      <section id="flowView" class="view" role="tabpanel" aria-labelledby="flowTab">
+        <div class="hero"><div><span class="eyebrow" id="heroGroup"></span><h1 id="heroTitle"></h1><p id="heroSub"></p><div class="hero-meta"><span id="heroLaw"></span><span id="heroAgency"></span></div></div><div class="hero-mark" aria-hidden="true"><span id="heroNum">01</span><i></i><b>IF</b><b>ELSE IF</b><b>ELSE</b></div></div>
+        <div class="section-intro"><div><span class="eyebrow">ภาพรวมเส้นทาง</span><h2>เริ่มจากสถานะที่ดิน แล้วแยกสามทาง</h2></div><p>คลิกจุดตรวจใดก็ได้เพื่ออ่านรายละเอียด หลักฐาน และขั้นตอนต่อไป</p></div>
+        <div class="flow-start" id="flowStart"></div>
+        <div class="flow-fork"><span class="fork-dot"></span><span>ข้อเท็จจริงพาไปทางใด</span></div>
+        <div class="branch-grid" id="branchGrid"></div>
+        <section class="inspector" id="inspector"><div class="inspector-head"><span class="eyebrow" id="inspectLabel"></span><h2 id="inspectTitle"></h2><p id="inspectSub"></p></div><div class="inspector-grid"><div class="inspect-main"><div class="inspect-section"><span>แนวตรวจสอบ</span><p id="inspectDesc"></p></div><div class="inspect-section"><span>หลักฐานที่ควรตาม</span><p id="inspectEvidence"></p></div><div class="inspect-section"><span>ขั้นต่อไป / ปลายทาง</span><p id="inspectAction"></p></div><div class="inspect-section" id="inspectNextWrap"><span>ทางต่อ</span><p id="inspectNext"></p></div></div><aside class="inspect-aside"><div><small>กฎหมายที่อ้างในไฟล์ตัวอย่าง</small><p id="inspectLaw"></p></div><div><small>หน่วยงานที่เกี่ยวข้อง</small><p id="inspectAgency"></p></div><div><small>ระยะเวลาที่ไฟล์ตัวอย่างระบุ</small><p id="inspectDeadline"></p></div><p class="verify-note">ก่อนใช้ในสำนวนจริง ตรวจฉบับกฎหมาย วันเกิดเหตุ และเงื่อนไขเฉพาะกรณี</p></aside></div></section>
+        <section class="resources"><div class="section-intro"><div><span class="eyebrow">เปิดเอกสารประกอบ</span><h2>กฎหมาย กรอบสิทธิ และแหล่งหลักฐาน</h2></div></div><div class="resource-grid"><div><h3>ตัวบทและกรอบสิทธิ</h3><p id="rightsInline" class="rights-inline"></p><div id="lawLinks"></div><div class="resource-subhead">เอกสารสิทธิมนุษยชนแปลคู่ขนาน</div><div id="parallelLinks"></div></div><div><h3>แหล่งสืบค้น</h3><div id="sourceLinks"></div></div></div></section>
+      </section>
+
+      <section id="wizardView" class="view wizard-view" role="tabpanel" aria-labelledby="wizardTab" hidden><div class="wizard-hero"><span class="eyebrow">IF–ELSE / ตัวช่วยคัดกรอง</span><h1>ตอบทีละข้อ แล้วไปยังสายที่ควรตรวจ</h1><p>เลือกคำตอบที่ใกล้กับข้อเท็จจริงที่สุด เมื่อถึงปลายทางสามารถเปิดแผนผังเต็มของประเภทนั้นได้</p></div><div class="wizard-card"><div class="wizard-top"><div id="wizardCrumbs" class="crumbs" aria-label="เส้นทางที่เลือก"></div><span id="wizardProgress" class="wizard-progress"></span></div><div id="wizardBody"></div><div class="wizard-actions"><button id="wizardBack" type="button" class="secondary">← ย้อนกลับ</button><button id="wizardReset" type="button" class="secondary">เริ่มใหม่</button><button id="wizardOpenFlow" type="button" class="primary" hidden>เปิดแผนผังฉบับเต็ม →</button></div></div></section>
+      <footer><strong>อ่านประกอบอย่างมีวิจารณญาณ</strong><span>แผนผัง 10 ประเภทและตัวช่วยคัดกรองนำโครงสร้างจากไฟล์ตัวอย่างที่ผู้ใช้ให้ ข้อความกฎหมายและกำหนดเวลาต้องตรวจตัวบทฉบับที่มีผลจริงก่อนใช้วินิจฉัย; ผลละเมิดสิทธิมนุษยชนเป็นมติ กสม. เฉพาะกรณี</span></footer>
+    </main>
+  </div>
+  <script src="reference-data.js"></script>
+  <script src="knowledge.js"></script>
+  <script src="flow.js"></script>
+</body>
+</html>
