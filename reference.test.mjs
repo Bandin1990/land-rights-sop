@@ -7,7 +7,9 @@ const sandbox={window:{}};
 vm.runInNewContext(fs.readFileSync('reference-data.js','utf8'),sandbox,{timeout:1000});
 const {REGIMES,WIZARD_NODES}=sandbox.window.REFERENCE_DATA;
 vm.runInNewContext(fs.readFileSync('case-data.js','utf8'),sandbox,{timeout:1000});
+vm.runInNewContext(fs.readFileSync('guide-detail.js','utf8'),sandbox,{timeout:1000});
 const guides=sandbox.window.CASE_GUIDES;
+const details=sandbox.window.DETAILED_GUIDES;
 const pdfs=sandbox.window.CASE_PDFS;
 
 test('all ten types retain the five decision nodes and three branches',()=>{
@@ -40,6 +42,22 @@ test('each land type has sourced fact finding and decision guidance',()=>{
       assert.ok(number&&status&&summary,r.id);
       assert.match(id,/^[\w-]{25,}$/);
       assert.match(pdfs[number],/^[\w-]{25,}$/,`missing source PDF for ${number}`);
+    }
+  }
+});
+
+test('detailed guidance covers every land type and each distinct outcome',()=>{
+  assert.deepEqual(Object.keys(details).sort(),Array.from(REGIMES,r=>r.id).sort());
+  const kinds=new Set(['violation','unproven','pending','closed','remedy']);
+  for(const r of REGIMES){
+    const detail=details[r.id];
+    assert.ok(detail.focus.length>70,r.id);
+    assert.ok(detail.steps.length>=6,r.id);
+    assert.ok(detail.evidence.length>=5,r.id);
+    assert.ok(detail.outcomes.length>=4,r.id);
+    for(const outcome of detail.outcomes){
+      assert.ok(kinds.has(outcome.kind),r.id);
+      assert.ok(outcome.label.length>5&&outcome.text.length>70,r.id);
     }
   }
 });

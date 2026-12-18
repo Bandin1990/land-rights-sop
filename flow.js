@@ -115,12 +115,15 @@
   }
   function renderGuide(reg){
     const guide=guides[reg.id];
+    const detail=window.DETAILED_GUIDES?.[reg.id];
     if(!guide){$('.case-guide').hidden=true;return;}
     $('.case-guide').hidden=false;
+    $('.guide-focus').hidden=!detail;
+    $('#guideFocus').textContent=detail?clearWording(detail.focus):'';
     $('#guideFrame').textContent=clearWording(guide.frame).replace(/;\s*/g,'\n');
-    $('#guideChecks').innerHTML=guide.checks.map(item=>`<li>${esc(item)}</li>`).join('');
-    $('#guideEvidence').innerHTML=guide.evidence.map(item=>`<li>${esc(item)}</li>`).join('');
-    $('#guideDecisionList').innerHTML=guide.decision.map((item,i)=>`<div class="guide-decision guide-decision-${i}">${esc(item)}</div>`).join('');
+    $('#guideChecks').innerHTML=(detail?.steps||guide.checks).map(item=>`<li>${esc(item)}</li>`).join('');
+    $('#guideEvidence').innerHTML=(detail?.evidence||guide.evidence).map(item=>`<li>${esc(item)}</li>`).join('');
+    $('#guideDecisionList').innerHTML=detail?detail.outcomes.map(item=>`<article class="guide-decision guide-decision-${escRaw(item.kind)}"><strong>${esc(item.label)}</strong><p>${esc(item.text)}</p></article>`).join(''):guide.decision.map((item,i)=>`<div class="guide-decision guide-decision-${i}">${esc(item)}</div>`).join('');
     $('#guideCases').innerHTML=guide.cases.map(([number,status,summary,id])=>{
       const kind=status.startsWith('ละเมิด')?'violation':status.startsWith('ยัง')?'unproven':status.startsWith('เสี่ยง')?'risk':'closed';
       const pdfId=casePdfs[number];
