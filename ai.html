@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ผู้ช่วย AI ทำสำนวนที่ดิน — สายตรวจที่ดิน</title>
+  <link rel="stylesheet" href="flow.css"><link rel="stylesheet" href="refine.css"><link rel="stylesheet" href="design.css"><link rel="stylesheet" href="ai.css">
+</head>
+<body class="ai-page">
+  <header class="app-header ai-header"><a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4.5h13a1 1 0 0 1 1 1v14H7a2 2 0 0 0-2 2V4.5Zm0 0a2 2 0 0 0-2 2h2M8 9h8M8 13h6"/></svg></span><span><strong>สายตรวจที่ดิน</strong><small>ผู้ช่วย AI ทำสำนวน</small></span></a><div class="ai-header-actions"><a href="index.html">← กลับไปอ่าน SOP</a><span id="accountName" class="ai-account">ยังไม่ลงชื่อเข้าใช้</span></div></header>
+  <main class="ai-main">
+    <section class="ai-hero"><div><span class="eyebrow">ผู้ช่วยงานตรวจสอบ</span><h1>เริ่มจากเรื่องร้องเรียน<br>ไปถึงร่างรายงาน</h1><p>AI ช่วยจัดประเด็น แสวงหาหลักฐาน วิเคราะห์สิทธิ และเรียบเรียงร่าง โดยแสดงเอกสารอ้างอิงกับข้อมูลที่ยังต้องตรวจทุกขั้น</p></div><div class="ai-hero-mark" aria-hidden="true"><span>01 → 06</span><small>เส้นทางงานเดียวกัน</small></div></section>
+    <div id="setupNotice" class="ai-notice" role="status"></div><p class="ai-data-note">เมื่อกดวิเคราะห์ ระบบจะส่งข้อความ ไฟล์แนบ และข้อความจากเอกสาร Drive ที่ค้นพบไปยังผู้ให้บริการ AI ที่ทีมตั้งค่าไว้ การเชื่อม Drive ขอสิทธิ์อ่านไฟล์ แต่ระบบค้นเฉพาะโฟลเดอร์คลังความรู้ที่กำหนด</p>
+    <div class="ai-layout">
+      <aside class="ai-input-panel"><div class="ai-panel-title"><span class="eyebrow">ข้อมูลตั้งต้น</span><h2>เรื่องที่ต้องตรวจ</h2></div><label for="caseText">ข้อความเรื่องร้องเรียนหรือข้อเท็จจริงที่ทราบ</label><textarea id="caseText" rows="10" placeholder="วางข้อความคำร้อง สรุปเหตุการณ์ หน่วยงานที่เกี่ยวข้อง สถานที่และช่วงเวลา..." maxlength="30000"></textarea><label for="landType">ประเภทที่ดินที่คาดว่าเกี่ยวข้อง</label><select id="landType"><option value="">ยังไม่ทราบ ให้ AI ช่วยตั้งประเด็น</option><option value="private">ที่ดินเอกชน</option><option value="conservation_forest">เขตอนุรักษ์</option><option value="reserved_forest">ป่าสงวนแห่งชาติ</option><option value="mangrove">ป่าชายเลน</option><option value="alro">เขตปฏิรูปที่ดิน</option><option value="settlement">นิคม</option><option value="public_domain">ที่สาธารณประโยชน์</option><option value="treasury">ที่ราชพัสดุ</option><option value="infrastructure">เขตทางและโครงการรัฐ</option><option value="expropriation">ที่ดินเวนคืน</option></select><label for="caseFiles">เอกสารประกอบ</label><input id="caseFiles" type="file" accept=".pdf,.docx,.txt,.md" multiple><p class="ai-field-help">PDF, Word, TXT หรือ Markdown สูงสุด 5 ไฟล์ ไฟล์ละ 8 MB รวม 16 MB เอกสารจะส่งเฉพาะตอนกดวิเคราะห์</p><div id="fileList" class="ai-file-list" aria-live="polite"></div><div class="ai-connect"><div id="googleButton"></div><button id="driveConnect" type="button" class="secondary" disabled>เชื่อมคลัง Google Drive</button><p id="driveStatus">ยังไม่เชื่อม Drive</p></div></aside>
+      <section class="ai-workspace" aria-labelledby="stageTitle"><div class="ai-stage-head"><div><span class="eyebrow">ทางเดิน 6 ขั้น</span><h2 id="stageTitle">กำหนดประเด็นตรวจสอบ</h2><p id="stageHint"></p></div><span id="stageCount">01 / 06</span></div><nav id="aiStages" class="ai-stages" aria-label="เลือกขั้นตอน AI"></nav><div class="ai-runbar"><button id="runAI" class="primary" type="button" disabled>ให้ AI ช่วยขั้นนี้</button><button id="nextStage" type="button" class="secondary" disabled>ขั้นต่อไป →</button><button id="downloadDraft" type="button" class="secondary" disabled>ดาวน์โหลดร่าง</button></div><div id="aiStatus" class="ai-status" role="status" aria-live="polite">กรอกเรื่องร้องเรียนและลงชื่อเข้าใช้เพื่อเริ่ม</div><div id="aiResult" class="ai-result" hidden></div></section>
+    </div>
+  </main>
+  <script src="https://accounts.google.com/gsi/client" async defer></script><script src="ai.js" type="module"></script>
+</body>
+</html>
