@@ -7,14 +7,53 @@
   const {knowledge,commonSources,commonLaws,parallelTexts}=sop;
   const guides=window.CASE_GUIDES||{};
   const $=selector=>document.querySelector(selector);
-  const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const lawNames=[
+    [/พ\.ร\.ป\.\s*กสม\.|พ\.ร\.บ\.ประกอบรัฐธรรมนูญว่าด้วย\s*กสม\./g,'พระราชบัญญัติประกอบรัฐธรรมนูญว่าด้วยคณะกรรมการสิทธิมนุษยชนแห่งชาติ พ.ศ. 2560'],
+    [/พ\.ร\.บ\.\s*จัดตั้งศาลปกครองฯ/g,'พระราชบัญญัติจัดตั้งศาลปกครองและวิธีพิจารณาคดีปกครอง พ.ศ. 2542'],
+    [/พ\.ร\.บ\.\s*(?:คณะกรรมการนโยบายที่ดินแห่งชาติ|คทช\.)\s*(?:พ\.ศ\.)?\s*2562/g,'พระราชบัญญัติคณะกรรมการนโยบายที่ดินแห่งชาติ พ.ศ. 2562'],
+    [/พ\.ร\.บ\.\s*อุทยาน(?:แห่งชาติ|ฯ)?(?:\s*(?:พ\.ศ\.)?\s*2562)?/g,'พระราชบัญญัติอุทยานแห่งชาติ พ.ศ. 2562'],
+    [/พ\.ร\.บ\.\s*สงวน(?:และคุ้มครองสัตว์ป่า|ฯ)?(?:\s*(?:พ\.ศ\.)?\s*2562)?/g,'พระราชบัญญัติสงวนและคุ้มครองสัตว์ป่า พ.ศ. 2562'],
+    [/พ\.ร\.บ\.\s*ป่าสงวน(?:แห่งชาติ|ฯ)?(?:\s*(?:พ\.ศ\.)?\s*2507)?/g,'พระราชบัญญัติป่าสงวนแห่งชาติ พ.ศ. 2507'],
+    [/พ\.ร\.บ\.\s*ป่าไม้\s*(?:พ\.ศ\.)?\s*2484/g,'พระราชบัญญัติป่าไม้ พุทธศักราช 2484'],
+    [/พ\.ร\.บ\.\s*(?:การ)?ปฏิรูปที่ดิน(?:เพื่อเกษตรกรรม|ฯ)?(?:\s*(?:พ\.ศ\.)?\s*2518)?/g,'พระราชบัญญัติการปฏิรูปที่ดินเพื่อเกษตรกรรม พ.ศ. 2518'],
+    [/พ\.ร\.บ\.\s*จัดที่ดินเพื่อการครองชีพ\s*(?:พ\.ศ\.)?\s*2511/g,'พระราชบัญญัติจัดที่ดินเพื่อการครองชีพ พ.ศ. 2511'],
+    [/พ\.ร\.บ\.\s*ที่ราชพัสดุ\s*(?:พ\.ศ\.)?\s*2562/g,'พระราชบัญญัติที่ราชพัสดุ พ.ศ. 2562'],
+    [/พ\.ร\.บ\.\s*(?:ส่งเสริมการบริหารจัดการ)?ทรัพยากรทางทะเล(?:และชายฝั่ง|ฯ)?\s*(?:พ\.ศ\.)?\s*2558/g,'พระราชบัญญัติส่งเสริมการบริหารจัดการทรัพยากรทางทะเลและชายฝั่ง พ.ศ. 2558'],
+    [/พ\.ร\.บ\.\s*ทางหลวง(?:\s*(?:พ\.ศ\.)?\s*2535)?/g,'พระราชบัญญัติทางหลวง พ.ศ. 2535'],
+    [/พ\.ร\.บ\.\s*(?:การ)?ชลประทาน(?:หลวง|ฯ)?\s*(?:พ\.ศ\.)?\s*2485/g,'พระราชบัญญัติการชลประทานหลวง พุทธศักราช 2485'],
+    [/พ\.ร\.บ\.\s*จัดวางการรถไฟ(?:และทางหลวง|ฯ)?\s*(?:พ\.ศ\.)?\s*2464/g,'พระราชบัญญัติจัดวางการรถไฟและทางหลวง พระพุทธศักราช 2464'],
+    [/พ\.ร\.บ\.\s*รถไฟฯ\s*2464/g,'พระราชบัญญัติจัดวางการรถไฟและทางหลวง พระพุทธศักราช 2464'],
+    [/พ\.ร\.บ\.\s*(?:ว่าด้วยการ)?เวนคืน(?:และการได้มาซึ่งอสังหาริมทรัพย์|ฯ)?(?:\s*(?:พ\.ศ\.)?\s*2562)?/g,'พระราชบัญญัติว่าด้วยการเวนคืนและการได้มาซึ่งอสังหาริมทรัพย์ พ.ศ. 2562'],
+    [/พ\.ร\.บ\.\s*ลักษณะปกครองท้องที่\s*2457/g,'พระราชบัญญัติลักษณะปกครองท้องที่ พระพุทธศักราช 2457'],
+    [/พ\.ร\.บ\.\s*วิธีปฏิบัติราชการทางปกครอง\s*พ\.ศ\.\s*2539/g,'พระราชบัญญัติวิธีปฏิบัติราชการทางปกครอง พ.ศ. 2539']
+  ];
+  function clearWording(value){
+    let result=String(value??'');
+    for(const [pattern,name] of lawNames)result=result.replace(pattern,name);
+    return result
+      .replace(/พ\.ร\.บ\./g,'พระราชบัญญัติ')
+      .replace(/ป\.พ\.พ\./g,'ประมวลกฎหมายแพ่งและพาณิชย์')
+      .replace(/ป\.ที่ดิน/g,'ประมวลกฎหมายที่ดิน')
+      .replace(/พ\.ร\.ฎ\./g,'พระราชกฤษฎีกา')
+      .replace(/มติ\s*ครม\./g,'มติคณะรัฐมนตรี')
+      .replace(/ม\.\s*(?=\d)/g,'มาตรา ')
+      .replace(/(^|[\s;·])รัฐธรรมนูญ(?=\s|$)/g,'$1รัฐธรรมนูญแห่งราชอาณาจักรไทย พุทธศักราช 2560')
+      .replace(/([\s·])ทางหลวง\s*2535/g,'$1พระราชบัญญัติทางหลวง พ.ศ. 2535')
+      .replace(/([\s·])ชลประทานหลวง\s*2485/g,'$1พระราชบัญญัติการชลประทานหลวง พุทธศักราช 2485')
+      .replace(/\bICESCR\b/g,'กติการะหว่างประเทศว่าด้วยสิทธิทางเศรษฐกิจ สังคม และวัฒนธรรม')
+      .replace(/\bCESCR GC\s*(\d+)\b/g,'ความเห็นทั่วไปฉบับที่ $1 ของคณะกรรมการว่าด้วยสิทธิทางเศรษฐกิจ สังคม และวัฒนธรรม')
+      .replace(/\bGC\s*(\d+)\b/g,'ความเห็นทั่วไปฉบับที่ $1')
+      .replace(/ฉบับหลวง/g,'หลักฐานทะเบียนที่ดินที่สำนักงานที่ดินเก็บไว้');
+  }
+  const escRaw=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const esc=value=>escRaw(clearWording(value));
   const readable=value=>String(value??'').replace(/^(?:ELSE IF|ELSE|IF)\s*/i,'').trim();
-  const safeLink=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
+  const safeLink=(label,url)=>`<a href="${escRaw(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
   const supportType={private:'private',conservation_forest:'forest',reserved_forest:'forest',mangrove:'forest',alro:'alro',settlement:'alro',public_domain:'public',treasury:'treasury',infrastructure:'project',expropriation:'project'};
   const extraLaws={
-    mangrove:[['พ.ร.บ.ทรัพยากรทางทะเลและชายฝั่ง พ.ศ. 2558 (กรม ทช.)','https://newweb.dmcr.go.th/detailAll/32590/nws/255']],
-    settlement:[['พ.ร.บ.จัดที่ดินเพื่อการครองชีพ (คลังกฎหมายกรมส่งเสริมสหกรณ์)','https://cpd.go.th/images/Law_books.pdf#page=297']],
-    infrastructure:[['พ.ร.บ.ทางหลวงและกฎหมายเกี่ยวข้อง (กรมทางหลวง)','https://www.doh.go.th/content/290'],['พ.ร.บ.การชลประทานหลวง พ.ศ. 2485 (กรมชลประทาน)','https://water.rid.go.th/hwm/imp/RidAreaUsing/info/Rule/prb2485.pdf']]
+    mangrove:[['พระราชบัญญัติส่งเสริมการบริหารจัดการทรัพยากรทางทะเลและชายฝั่ง พ.ศ. 2558','https://ratchakitcha.soc.go.th/documents/2036560.pdf']],
+    settlement:[['พระราชบัญญัติจัดที่ดินเพื่อการครองชีพ พ.ศ. 2511 (คลังกฎหมายกรมส่งเสริมสหกรณ์)','https://cpd.go.th/images/Law_books.pdf#page=297']],
+    infrastructure:[['พระราชบัญญัติทางหลวง พ.ศ. 2535 และกฎหมายที่เกี่ยวข้อง (กรมทางหลวง)','https://www.doh.go.th/content/290'],['พระราชบัญญัติการชลประทานหลวง พุทธศักราช 2485 (กรมชลประทาน)','https://water.rid.go.th/hwm/imp/RidAreaUsing/info/Rule/prb2485.pdf']]
   };
   const extraSources={
     mangrove:[['ระบบข้อมูลทรัพยากรทางทะเลและชายฝั่ง','https://bigdata.dmcr.go.th/','ค้นพื้นที่ชายฝั่งและข้อมูลประกอบ','ขอประกาศเขตและแผนที่ท้ายกฎหมายจากกรม ทช.']],
@@ -71,13 +110,13 @@
     $('#parallelLinks').innerHTML=[...(parallelTexts[id]||[]),...(sop.originalRightsTexts||[])].map(([name,url])=>`<div class="resource-row">${safeLink(name,url)}</div>`).join('');
     const sources=[...commonSources.map(x=>[x.name,x.url,x.use,x.request]),...specificSources,...(extraSources[reg.id]||[])];
     $('#sourceLinks').innerHTML=[...new Map(sources.map(x=>[x[1],x])).values()].map(([name,url,use,request])=>`<div class="source-row">${safeLink(name,url)}<p>${esc(use)}</p><small>${esc(request)}</small></div>`).join('');
-    $('#rightsInline').textContent=k?.rights?`กรอบสิทธิที่ต้องพิจารณา: ${k.rights}`:'';
+    $('#rightsInline').textContent=k?.rights?clearWording(`กรอบสิทธิที่ต้องพิจารณา: ${k.rights}`):'';
   }
   function renderGuide(reg){
     const guide=guides[reg.id];
     if(!guide){$('.case-guide').hidden=true;return;}
     $('.case-guide').hidden=false;
-    $('#guideFrame').textContent=guide.frame;
+    $('#guideFrame').textContent=clearWording(guide.frame).replace(/;\s*/g,'\n');
     $('#guideChecks').innerHTML=guide.checks.map(item=>`<li>${esc(item)}</li>`).join('');
     $('#guideEvidence').innerHTML=guide.evidence.map(item=>`<li>${esc(item)}</li>`).join('');
     $('#guideDecisionList').innerHTML=guide.decision.map((item,i)=>`<div class="guide-decision guide-decision-${i}">${esc(item)}</div>`).join('');
@@ -89,24 +128,24 @@
   function renderInspector(reg){
     const n=reg.nodes[activeSlot]||reg.nodes[1];
     $('#inspectLabel').textContent=`${reg.num} / ${activeSlot<2?'จุดตรวจ':'ทางเลือก '+(activeSlot-1)}`;
-    $('#inspectTitle').textContent=n.title;
-    $('#inspectSub').textContent=n.sub;
-    $('#inspectDesc').textContent=n.desc;
-    $('#inspectEvidence').textContent=n.evidence;
-    $('#inspectAction').textContent=n.action;
-    $('#inspectLaw').textContent=n.law;
-    $('#inspectAgency').textContent=n.agency;
-    $('#inspectDeadline').textContent=n.deadline;
+    $('#inspectTitle').textContent=clearWording(n.title);
+    $('#inspectSub').textContent=clearWording(n.sub);
+    $('#inspectDesc').textContent=clearWording(n.desc);
+    $('#inspectEvidence').textContent=clearWording(n.evidence);
+    $('#inspectAction').textContent=clearWording(n.action);
+    $('#inspectLaw').textContent=clearWording(n.law);
+    $('#inspectAgency').textContent=clearWording(n.agency);
+    $('#inspectDeadline').textContent=clearWording(n.deadline);
     $('#inspectNextWrap').hidden=!n.next;
-    $('#inspectNext').textContent=readable(n.next);
+    $('#inspectNext').textContent=clearWording(readable(n.next));
   }
   function renderFlow(){
     const reg=REGIMES.find(r=>r.id===activeRegime)||REGIMES[0];
-    $('#heroGroup').textContent=reg.group;
-    $('#heroTitle').textContent=reg.name;
-    $('#heroSub').textContent=reg.sub;
-    $('#heroLaw').textContent=reg.law;
-    $('#heroAgency').textContent=reg.agency;
+    $('#heroGroup').textContent=clearWording(reg.group);
+    $('#heroTitle').textContent=clearWording(reg.name);
+    $('#heroSub').textContent=clearWording(reg.sub);
+    $('#heroLaw').textContent=clearWording(reg.law);
+    $('#heroAgency').textContent=clearWording(reg.agency);
     $('#heroNum').textContent=reg.num;
     $('#flowStart').innerHTML=flowCard(reg.nodes[0],0,'start')+flowCard(reg.nodes[1],1,'decision');
     $('#branchGrid').innerHTML=[2,3,4].map((slot,i)=>flowCard(reg.nodes[slot],slot,`branch branch-${i}`,reg.pills[i])).join('');
