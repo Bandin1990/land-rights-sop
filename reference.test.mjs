@@ -8,6 +8,7 @@ vm.runInNewContext(fs.readFileSync('reference-data.js','utf8'),sandbox,{timeout:
 const {REGIMES,WIZARD_NODES}=sandbox.window.REFERENCE_DATA;
 vm.runInNewContext(fs.readFileSync('case-data.js','utf8'),sandbox,{timeout:1000});
 const guides=sandbox.window.CASE_GUIDES;
+const pdfs=sandbox.window.CASE_PDFS;
 
 test('all ten types retain the five decision nodes and three branches',()=>{
   assert.equal(REGIMES.length,10);
@@ -38,6 +39,7 @@ test('each land type has sourced fact finding and decision guidance',()=>{
     for(const [number,status,summary,id] of guide.cases){
       assert.ok(number&&status&&summary,r.id);
       assert.match(id,/^[\w-]{25,}$/);
+      assert.match(pdfs[number],/^[\w-]{25,}$/,`missing source PDF for ${number}`);
     }
   }
 });

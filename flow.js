@@ -6,6 +6,7 @@
   const {REGIMES,WIZARD_NODES}=example;
   const {knowledge,commonSources,commonLaws,parallelTexts}=sop;
   const guides=window.CASE_GUIDES||{};
+  const casePdfs=window.CASE_PDFS||{};
   const $=selector=>document.querySelector(selector);
   const lawNames=[
     [/พ\.ร\.ป\.\s*กสม\.|พ\.ร\.บ\.ประกอบรัฐธรรมนูญว่าด้วย\s*กสม\./g,'พระราชบัญญัติประกอบรัฐธรรมนูญว่าด้วยคณะกรรมการสิทธิมนุษยชนแห่งชาติ พ.ศ. 2560'],
@@ -122,7 +123,9 @@
     $('#guideDecisionList').innerHTML=guide.decision.map((item,i)=>`<div class="guide-decision guide-decision-${i}">${esc(item)}</div>`).join('');
     $('#guideCases').innerHTML=guide.cases.map(([number,status,summary,id])=>{
       const kind=status.startsWith('ละเมิด')?'violation':status.startsWith('ยัง')?'unproven':status.startsWith('เสี่ยง')?'risk':'closed';
-      return `<article class="guide-case"><div><span class="guide-status ${kind}">${esc(status)}</span><strong>รายงานที่ ${esc(number)}</strong></div><p>${esc(summary)}</p><a href="https://docs.google.com/document/d/${esc(id)}/edit" target="_blank" rel="noopener noreferrer">อ่านฉบับถอดข้อความ <span aria-hidden="true">↗</span></a></article>`;
+      const pdfId=casePdfs[number];
+      const pdfLink=pdfId?`<a class="guide-pdf-link" href="https://drive.google.com/file/d/${escRaw(pdfId)}/view" target="_blank" rel="noopener noreferrer" aria-label="เปิด PDF ต้นฉบับรายงานที่ ${esc(number)}">PDF ต้นฉบับ <span aria-hidden="true">↗</span></a>`:'';
+      return `<article class="guide-case"><div><span class="guide-status ${kind}">${esc(status)}</span><strong>รายงานที่ ${esc(number)}</strong></div><p>${esc(summary)}</p><div class="guide-case-links">${pdfLink}<a href="https://docs.google.com/document/d/${escRaw(id)}/edit" target="_blank" rel="noopener noreferrer">ฉบับถอดข้อความ <span aria-hidden="true">↗</span></a></div></article>`;
     }).join('');
   }
   function renderInspector(reg){

@@ -115,6 +115,11 @@ button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{o
 .guide-grid li{font-size:.95rem;padding-bottom:.6rem;line-height:1.65}.guide-decision{font-size:.95rem;padding:.9rem 1rem;border-radius:.65rem}
 #guideCases{gap:.9rem}.guide-case{padding:1.15rem;border-radius:.75rem;background:var(--surface-2)}
 .guide-case p{font-size:.91rem}.guide-case a{font-size:.88rem}
+.guide-case-links{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-top:.75rem}
+.guide-case-links a{display:inline-flex;align-items:center;gap:.3rem;padding:.42rem .65rem;border:1px solid var(--line);border-radius:.5rem;background:var(--surface);text-decoration:none;line-height:1.35}
+.guide-case-links a:hover{border-color:var(--accent);text-decoration:none;background:var(--accent-soft)}
+.guide-case-links .guide-pdf-link{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.guide-case-links .guide-pdf-link:hover{background:var(--accent-hover);border-color:var(--accent-hover);color:var(--surface)}
 .resources{margin-top:1.7rem;padding:1.7rem;scroll-margin-top:calc(var(--header-height,5.25rem) + 1rem)}
 #guideTitle,#resourceSection{scroll-margin-top:calc(var(--header-height,5.25rem) + 1rem)}
 .resources .section-intro{margin:0 0 1.3rem}.resource-grid{gap:2.5rem}.resource-grid h3{font-size:1.12rem}

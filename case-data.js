@@ -96,3 +96,24 @@ window.CASE_GUIDES = {
     ]
   }
 };
+
+// PDF ต้นฉบับใน Drive จับคู่ด้วยเลขรายงานกับฉบับถอดข้อความด้านบน
+window.CASE_PDFS = {
+  '42/2568':'1XDd2HR2SqDrYt6-qUZoMwyj-wyriDK6A',
+  '151/2568':'1c4MEVpN9hK5GJv5PPViH0QVZ8MQnD9oO',
+  '19/2568':'1OA3uCQqQHAAd1N3jZeSeK_MSutIufjUu',
+  '152/2567':'1XDWJKvnN8HGqQcuvXC769LMVsDy1Asoo',
+  '5/2569':'1dQ0GD1QYSwXpuTNgykUvfPy-3kc13ckT',
+  '199/2568':'19C2OT5YssOYR80RMzjgeXBqRNGePbeHR',
+  '202/2567':'1qxmyuckcfmIwxeYczx0J9K_8upaPEBKG',
+  '99/2569':'1hhj-YjR55w65vMC0igH51XvjWFIIIxyd',
+  '137/2564':'1v-mk7B3VKe-po2H56SglBAaL_Y96yi02',
+  '163/2566':'1yWoH9-p0AdoOTxbNievr1NDp8wnQo1QW',
+  '66/2566':'1Zv6O61-ml-Sph64JVd_IO2Ne1W3Slv0r',
+  '150/2566':'1NRVccCnafCnhic0NVWdog-of9CzTov7N',
+  '3/2567':'1g-lbqKIM7PsLqn9-s4kPMJt38BsmWtnh',
+  '149/2566':'18sGXtjGuUo62McN6y2_0Hd2maHxin0aL',
+  '185/2566':'1-LCb2vrqKzq3pAl-FC7_ZfoPSwfli-la',
+  '96/2566':'1hXurpYhPVyfW6c2yJtyYx0mFf9YVIAZA',
+  '127/2564':'1QZwLhsOuBRI1BlAyzo17mPindYLOqTgo'
+};
