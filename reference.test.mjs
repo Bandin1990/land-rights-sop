@@ -8,8 +8,10 @@ vm.runInNewContext(fs.readFileSync('reference-data.js','utf8'),sandbox,{timeout:
 const {REGIMES,WIZARD_NODES}=sandbox.window.REFERENCE_DATA;
 vm.runInNewContext(fs.readFileSync('case-data.js','utf8'),sandbox,{timeout:1000});
 vm.runInNewContext(fs.readFileSync('guide-detail.js','utf8'),sandbox,{timeout:1000});
+vm.runInNewContext(fs.readFileSync('process-data.js','utf8'),sandbox,{timeout:1000});
 const guides=sandbox.window.CASE_GUIDES;
 const details=sandbox.window.DETAILED_GUIDES;
+const process=sandbox.window.PROCESS_GUIDE;
 const pdfs=sandbox.window.CASE_PDFS;
 
 test('all ten types retain the five decision nodes and three branches',()=>{
@@ -60,4 +62,17 @@ test('detailed guidance covers every land type and each distinct outcome',()=>{
       assert.ok(outcome.label.length>5&&outcome.text.length>70,r.id);
     }
   }
+});
+
+test('six common SOP stages cover both report tracks and source documents',()=>{
+  assert.deepEqual(Array.from(process.stages,s=>s.id),['plan','record','rights','opinion','investigation_report','law_report']);
+  for(const stage of process.stages){
+    assert.ok(stage.actions.length>=6,stage.id);
+    assert.ok(stage.record.length>=3,stage.id);
+    assert.ok(stage.gate.length>80,stage.id);
+    assert.ok(stage.output.length>20,stage.id);
+  }
+  assert.equal(process.stages[4].outline.length,6);
+  assert.equal(process.stages[5].outline.length,6);
+  assert.ok(process.sources.length>=4);
 });
