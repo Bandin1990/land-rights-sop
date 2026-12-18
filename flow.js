@@ -5,6 +5,7 @@
   if (!example || !sop) { document.querySelector('main').textContent = 'ไม่พบข้อมูลแผนผัง กรุณาเปิด index.html พร้อมไฟล์ reference-data.js และ knowledge.js'; return; }
   const {REGIMES,WIZARD_NODES}=example;
   const {knowledge,commonSources,commonLaws,parallelTexts}=sop;
+  const guides=window.CASE_GUIDES||{};
   const $=selector=>document.querySelector(selector);
   const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const readable=value=>String(value??'').replace(/^(?:ELSE IF|ELSE|IF)\s*/i,'').trim();
@@ -67,10 +68,23 @@
     const laws=[...commonLaws,...specificLaws,...(extraLaws[reg.id]||[])];
     const uniqueLaws=[...new Map(laws.map(x=>[x[1],x])).values()];
     $('#lawLinks').innerHTML=uniqueLaws.map(([name,url])=>`<div class="resource-row">${safeLink(name,url)}</div>`).join('');
-    $('#parallelLinks').innerHTML=(parallelTexts[id]||[]).map(([name,url])=>`<div class="resource-row">${safeLink(name,url)}</div>`).join('');
+    $('#parallelLinks').innerHTML=[...(parallelTexts[id]||[]),...(sop.originalRightsTexts||[])].map(([name,url])=>`<div class="resource-row">${safeLink(name,url)}</div>`).join('');
     const sources=[...commonSources.map(x=>[x.name,x.url,x.use,x.request]),...specificSources,...(extraSources[reg.id]||[])];
     $('#sourceLinks').innerHTML=[...new Map(sources.map(x=>[x[1],x])).values()].map(([name,url,use,request])=>`<div class="source-row">${safeLink(name,url)}<p>${esc(use)}</p><small>${esc(request)}</small></div>`).join('');
     $('#rightsInline').textContent=k?.rights?`กรอบสิทธิที่ต้องพิจารณา: ${k.rights}`:'';
+  }
+  function renderGuide(reg){
+    const guide=guides[reg.id];
+    if(!guide){$('.case-guide').hidden=true;return;}
+    $('.case-guide').hidden=false;
+    $('#guideFrame').textContent=guide.frame;
+    $('#guideChecks').innerHTML=guide.checks.map(item=>`<li>${esc(item)}</li>`).join('');
+    $('#guideEvidence').innerHTML=guide.evidence.map(item=>`<li>${esc(item)}</li>`).join('');
+    $('#guideDecisionList').innerHTML=guide.decision.map((item,i)=>`<div class="guide-decision guide-decision-${i}">${esc(item)}</div>`).join('');
+    $('#guideCases').innerHTML=guide.cases.map(([number,status,summary,id])=>{
+      const kind=status.startsWith('ละเมิด')?'violation':status.startsWith('ยัง')?'unproven':status.startsWith('เสี่ยง')?'risk':'closed';
+      return `<article class="guide-case"><div><span class="guide-status ${kind}">${esc(status)}</span><strong>รายงานที่ ${esc(number)}</strong></div><p>${esc(summary)}</p><a href="https://docs.google.com/document/d/${esc(id)}/edit" target="_blank" rel="noopener noreferrer">อ่านฉบับถอดข้อความ <span aria-hidden="true">↗</span></a></article>`;
+    }).join('');
   }
   function renderInspector(reg){
     const n=reg.nodes[activeSlot]||reg.nodes[1];
@@ -97,6 +111,7 @@
     $('#flowStart').innerHTML=flowCard(reg.nodes[0],0,'start')+flowCard(reg.nodes[1],1,'decision');
     $('#branchGrid').innerHTML=[2,3,4].map((slot,i)=>flowCard(reg.nodes[slot],slot,`branch branch-${i}`,reg.pills[i])).join('');
     renderInspector(reg);
+    renderGuide(reg);
     renderResources(reg);
     renderNav();
   }

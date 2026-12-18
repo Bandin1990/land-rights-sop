@@ -6,6 +6,8 @@ import vm from 'node:vm';
 const sandbox={window:{}};
 vm.runInNewContext(fs.readFileSync('reference-data.js','utf8'),sandbox,{timeout:1000});
 const {REGIMES,WIZARD_NODES}=sandbox.window.REFERENCE_DATA;
+vm.runInNewContext(fs.readFileSync('case-data.js','utf8'),sandbox,{timeout:1000});
+const guides=sandbox.window.CASE_GUIDES;
 
 test('all ten types retain the five decision nodes and three branches',()=>{
   assert.equal(REGIMES.length,10);
@@ -22,4 +24,20 @@ test('wizard choices lead to defined nodes and every type is reachable',()=>{
     for(const option of node.options){assert.ok(WIZARD_NODES[option.next],`${id} -> ${option.next}`);pending.push(option.next);}
   }
   assert.deepEqual([...reached].sort(),Array.from(REGIMES,r=>r.id).sort());
+});
+
+test('each land type has sourced fact finding and decision guidance',()=>{
+  assert.deepEqual(Object.keys(guides).sort(),Array.from(REGIMES,r=>r.id).sort());
+  for(const r of REGIMES){
+    const guide=guides[r.id];
+    assert.ok(guide.frame.length>50,r.id);
+    assert.ok(guide.checks.length>=4,r.id);
+    assert.ok(guide.evidence.length>=4,r.id);
+    assert.ok(guide.decision.length>=3,r.id);
+    assert.ok(guide.cases.length>=1,r.id);
+    for(const [number,status,summary,id] of guide.cases){
+      assert.ok(number&&status&&summary,r.id);
+      assert.match(id,/^[\w-]{25,}$/);
+    }
+  }
 });

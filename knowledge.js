@@ -99,7 +99,12 @@ const knowledge = {
 
 const commonLaws = [
   ['รัฐธรรมนูญ พ.ศ. 2560', 'https://web.parliament.go.th/assets/portals/7/files/constitution2560.pdf'],
-  ['พ.ร.บ.ประกอบรัฐธรรมนูญว่าด้วย กสม. พ.ศ. 2560', 'https://static.nhrc.or.th/file/content/pdf/7942/-2560-2-1699501444.pdf']
+  ['พ.ร.บ.ประกอบรัฐธรรมนูญว่าด้วย กสม. พ.ศ. 2560 (ราชกิจจาฯ)', 'https://www.ratchakitcha.soc.go.th/DATA/PDF/2560/A/123/1.PDF']
+];
+
+const originalRightsTexts = [
+  ['CESCR GC 26 ต้นฉบับ UN (สิทธิในที่ดิน)', 'https://digitallibrary.un.org/record/4002337/files/E_C.12_GC_26-EN.pdf'],
+  ['CESCR GC 7 ต้นฉบับ UN (การบังคับขับไล่)', 'https://digitallibrary.un.org/record/240198?ln=en']
 ];
 
 // เอกสารอ่านประกอบในโฟลเดอร์ผู้ใช้; ตรวจต้นฉบับทางการก่อนอ้างในรายงาน
@@ -112,4 +117,4 @@ const parallelTexts = {
   project: [['CESCR GC 26 ที่ดิน','https://docs.google.com/document/d/1VbT6pktoNq4sY0r57siT4dKV60QOl2jiBs2WN9870cE/edit'],['CESCR GC 4 ที่อยู่อาศัย','https://docs.google.com/document/d/1XJKjOKNGLIasEiWYCwfC-3LG4J5nFpirvTZSJ0gUlnc/edit'],['CESCR GC 7 การบังคับขับไล่','https://docs.google.com/document/d/1yvqQ4PJ75AgBdic4OrULIDT_suiFFp86naq44yEMd_E/edit'],['UNGPs ธุรกิจกับสิทธิมนุษยชน','https://docs.google.com/document/d/1z4e5nx7ULE56JhJeJDYxljf2C9FVPlbf1uJu-4Otw5M/edit']]
 };
 
-window.SOP_DATA = { knowledge, commonSources, commonLaws, parallelTexts };
+window.SOP_DATA = { knowledge, commonSources, commonLaws, parallelTexts, originalRightsTexts };

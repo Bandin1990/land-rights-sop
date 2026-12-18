@@ -25,6 +25,7 @@
         <div class="flow-fork"><span class="fork-dot"></span><span>ข้อเท็จจริงพาไปทางใด</span></div>
         <div class="branch-grid" id="branchGrid"></div>
         <section class="inspector" id="inspector"><div class="inspector-head"><span class="eyebrow" id="inspectLabel"></span><h2 id="inspectTitle"></h2><p id="inspectSub"></p></div><div class="inspector-grid"><div class="inspect-main"><div class="inspect-section"><span>แนวตรวจสอบ</span><p id="inspectDesc"></p></div><div class="inspect-section"><span>หลักฐานที่ควรตาม</span><p id="inspectEvidence"></p></div><div class="inspect-section"><span>ขั้นต่อไป / ปลายทาง</span><p id="inspectAction"></p></div><div class="inspect-section" id="inspectNextWrap"><span>ทางต่อ</span><p id="inspectNext"></p></div></div><aside class="inspect-aside"><div><small>กฎหมายที่อ้างในไฟล์ตัวอย่าง</small><p id="inspectLaw"></p></div><div><small>หน่วยงานที่เกี่ยวข้อง</small><p id="inspectAgency"></p></div><div><small>ระยะเวลาที่ไฟล์ตัวอย่างระบุ</small><p id="inspectDeadline"></p></div><p class="verify-note">ก่อนใช้ในสำนวนจริง ตรวจฉบับกฎหมาย วันเกิดเหตุ และเงื่อนไขเฉพาะกรณี</p></aside></div></section>
+        <section class="case-guide" aria-labelledby="guideTitle"><div class="guide-heading"><div><h2 id="guideTitle">แนวตรวจสอบและเกณฑ์วินิจฉัย</h2><p>สังเคราะห์จากรายงานผลการตรวจสอบ กสม. และตราสารที่เกี่ยวข้อง แยกผลแต่ละประเด็นตามพยานหลักฐาน</p></div><span class="guide-source">อ้างอิงรายงาน กสม. ใน Drive</span></div><div class="guide-frame"><strong>กรอบสิทธิและกฎหมายที่ต้องพิจารณา</strong><p id="guideFrame"></p></div><div class="guide-grid"><div><h3>ลำดับการแสวงหาข้อเท็จจริง</h3><ol id="guideChecks"></ol></div><div><h3>หลักฐานที่ต้องขอและตรวจเทียบ</h3><ul id="guideEvidence"></ul></div></div><div class="guide-decisions"><h3>แนวลงความเห็น</h3><div id="guideDecisionList"></div></div><div class="guide-precedents"><h3>รายงาน กสม. ที่ใช้เทียบแนววินิจฉัย</h3><p>ลิงก์ต่อไปนี้เป็นฉบับถอดข้อความใน Drive และอาจต้องใช้สิทธิ์เข้าถึง ก่อนอ้างในสำนวนควรเทียบ <a href="https://www.nhrc.or.th/th/Examination-reports" target="_blank" rel="noopener noreferrer">รายงานฉบับเผยแพร่ของ กสม.</a> หรือ PDF ต้นฉบับ</p><div id="guideCases"></div></div></section>
         <section class="resources"><div class="section-intro"><div><span class="eyebrow">เปิดเอกสารประกอบ</span><h2>กฎหมาย กรอบสิทธิ และแหล่งหลักฐาน</h2></div></div><div class="resource-grid"><div><h3>ตัวบทและกรอบสิทธิ</h3><p id="rightsInline" class="rights-inline"></p><div id="lawLinks"></div><div class="resource-subhead">เอกสารสิทธิมนุษยชนแปลคู่ขนาน</div><div id="parallelLinks"></div></div><div><h3>แหล่งสืบค้น</h3><div id="sourceLinks"></div></div></div></section>
       </section>
 
@@ -34,6 +35,7 @@
   </div>
   <script src="reference-data.js"></script>
   <script src="knowledge.js"></script>
+  <script src="case-data.js"></script>
   <script src="flow.js"></script>
 </body>
 </html>
