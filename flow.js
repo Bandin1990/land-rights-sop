@@ -7,6 +7,7 @@
   const {knowledge,commonSources,commonLaws,parallelTexts}=sop;
   const $=selector=>document.querySelector(selector);
   const esc=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const readable=value=>String(value??'').replace(/^(?:ELSE IF|ELSE|IF)\s*/i,'').trim();
   const safeLink=(label,url)=>`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} <span aria-hidden="true">↗</span></a>`;
   const supportType={private:'private',conservation_forest:'forest',reserved_forest:'forest',mangrove:'forest',alro:'alro',settlement:'alro',public_domain:'public',treasury:'treasury',infrastructure:'project',expropriation:'project'};
   const extraLaws={
@@ -23,6 +24,21 @@
   let activeSlot=1;
   let mode='flow';
   let wizStack=[{id:'start',label:'เริ่มต้น'}];
+  let fontScale=Number(localStorage.getItem('landSopFontScale'))||1;
+  fontScale=Math.min(1.3,Math.max(1,Math.round(fontScale*10)/10));
+  let theme=localStorage.getItem('landSopTheme')==='dark'?'dark':'light';
+  let wasMobile=innerWidth<=960;
+  function applyDisplay(){
+    document.documentElement.style.fontSize=`${16*fontScale}px`;
+    document.documentElement.dataset.theme=theme;
+    $('#fontScale').textContent=`${Math.round(fontScale*100)}%`;
+    $('#fontDecrease').disabled=fontScale<=1;
+    $('#fontIncrease').disabled=fontScale>=1.3;
+    $('#themeToggle').querySelector('span').textContent=theme==='light'?'โหมดสว่าง':'โหมดมืด';
+    $('#themeToggle').setAttribute('aria-label',theme==='light'?'เปลี่ยนเป็นโหมดมืด':'เปลี่ยนเป็นโหมดสว่าง');
+    $('#themeToggle').setAttribute('aria-pressed',String(theme==='dark'));
+    document.documentElement.style.setProperty('--header-height',`${$('.app-header').getBoundingClientRect().height}px`);
+  }
 
   function setSidebar(open){
     $('#shell').classList.toggle('sidebar-closed',!open);
@@ -39,7 +55,7 @@
     }).join(''):'<p class="nav-empty">ไม่พบประเภทที่ดิน ลองคำค้นอื่น</p>';
   }
   function flowCard(node,slot,kind,pill=''){
-    return `<button type="button" class="flow-card ${kind} ${activeSlot===slot?'active':''}" data-slot="${slot}" aria-pressed="${activeSlot===slot}"><span class="flow-card-index">${slot===0?'เริ่มต้น':slot===1?'จุดแยก':pill}</span><strong>${esc(node.title)}</strong><small>${esc(node.sub)}</small>${node.next?`<span class="flow-next">${esc(node.next)}</span>`:''}<span class="flow-open">คลิกดูรายละเอียด →</span></button>`;
+    return `<button type="button" class="flow-card ${kind} ${activeSlot===slot?'active':''}" data-slot="${slot}" aria-pressed="${activeSlot===slot}"><span class="flow-card-index">${slot===0?'เริ่มต้น':slot===1?'ประเด็นที่ต้องแยก':`ทางเลือก ${slot-1} · ${esc(readable(pill))}`}</span><strong>${esc(node.title)}</strong><small>${esc(node.sub)}</small>${node.next?`<span class="flow-next">${esc(readable(node.next))}</span>`:''}<span class="flow-open">อ่านรายละเอียด <span aria-hidden="true">→</span></span></button>`;
   }
   function renderResources(reg){
     const id=supportType[reg.id], k=knowledge[id];
@@ -68,7 +84,7 @@
     $('#inspectAgency').textContent=n.agency;
     $('#inspectDeadline').textContent=n.deadline;
     $('#inspectNextWrap').hidden=!n.next;
-    $('#inspectNext').textContent=n.next||'';
+    $('#inspectNext').textContent=readable(n.next);
   }
   function renderFlow(){
     const reg=REGIMES.find(r=>r.id===activeRegime)||REGIMES[0];
@@ -94,7 +110,7 @@
       $('#wizardBody').innerHTML=`<div class="wizard-result ${node.risk?'risk':''}"><span class="eyebrow">พบสายตรวจสอบที่เกี่ยวข้อง</span><h2>${esc(node.title)}</h2><p>${esc(node.desc)}</p><div class="result-meta"><div><small>กฎหมายจากไฟล์ตัวอย่าง</small><span>${esc(node.law)}</span></div><div><small>หน่วยงาน</small><span>${esc(node.agency)}</span></div><div><small>ระยะเวลาจากไฟล์ตัวอย่าง</small><span>${esc(node.deadline)}</span></div></div><p class="result-note">ตรวจเอกสารและกฎหมายที่มีผลในวันเกิดเหตุ ก่อนใช้กับสำนวนจริง</p></div>`;
       $('#wizardOpenFlow').dataset.regime=node.regimeId;
     } else {
-      $('#wizardBody').innerHTML=`<div class="wizard-question"><span class="eyebrow">เลือกข้อเท็จจริงที่ตรงที่สุด</span><h2>${esc(node.q)}</h2><p>${esc(node.hint)}</p></div><div class="wizard-options">${node.options.map((opt,i)=>`<button type="button" class="wizard-option" data-next="${esc(opt.next)}" data-label="${esc(opt.label)}"><span>${esc(opt.tag)}</span><strong>${esc(opt.label)}</strong><small>${esc(opt.desc)}</small><b>เลือกทางนี้ →</b></button>`).join('')}</div>`;
+      $('#wizardBody').innerHTML=`<div class="wizard-question"><h2>${esc(node.q)}</h2><p>${esc(node.hint)}</p></div><div class="wizard-options">${node.options.map((opt,i)=>`<button type="button" class="wizard-option" data-next="${esc(opt.next)}" data-label="${esc(opt.label)}"><span>ทางเลือก ${i+1}</span><strong>${esc(opt.label)}</strong><small>${esc(opt.desc)}</small><b>เลือกทางนี้ <span aria-hidden="true">→</span></b></button>`).join('')}</div>`;
     }
   }
   function setMode(next){
@@ -122,7 +138,11 @@
   $('#menuToggle').addEventListener('click',()=>setSidebar($('#shell').classList.contains('sidebar-closed')));
   $('#sidebarScrim').addEventListener('click',()=>setSidebar(false));
   $('#search').addEventListener('input',()=>{renderNav();if($('#search').value.trim())setSidebar(true);});
-  window.addEventListener('resize',()=>{$('#sidebarScrim').hidden=innerWidth>960||$('#shell').classList.contains('sidebar-closed');});
+  $('#fontDecrease').addEventListener('click',()=>{fontScale=Math.max(1,Math.round((fontScale-.1)*10)/10);localStorage.setItem('landSopFontScale',fontScale);applyDisplay();});
+  $('#fontIncrease').addEventListener('click',()=>{fontScale=Math.min(1.3,Math.round((fontScale+.1)*10)/10);localStorage.setItem('landSopFontScale',fontScale);applyDisplay();});
+  $('#themeToggle').addEventListener('click',()=>{theme=theme==='light'?'dark':'light';localStorage.setItem('landSopTheme',theme);applyDisplay();});
+  window.addEventListener('resize',()=>{const mobile=innerWidth<=960;if(mobile!==wasMobile){setSidebar(!mobile);wasMobile=mobile;}$('#sidebarScrim').hidden=!mobile||$('#shell').classList.contains('sidebar-closed');document.documentElement.style.setProperty('--header-height',`${$('.app-header').getBoundingClientRect().height}px`);});
   if(innerWidth<=960)setSidebar(false);
+  applyDisplay();
   renderFlow();
 })();
